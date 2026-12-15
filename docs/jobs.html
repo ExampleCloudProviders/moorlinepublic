@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup jobs | Moorline</title>
+<meta name="description" content="Backup runs per device, with their result, size and duration.">
+<meta property="og:title" content="Backup jobs | Moorline">
+<meta property="og:description" content="Backup runs per device, with their result, size and duration.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0369a1;--primary-dark:#075985;--accent:#fb923c;--ink:#0c1a2b;--hero-from:#082f49;--hero-to:#0369a1;--font:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/cloud-to-cloud-backup.html">New: Cloud-to-Cloud Backup now protects Google Shared Drives <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Moorline home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="14" fill="var(--primary)"/><rect x="14" y="7" width="4" height="18" rx="2" fill="var(--accent)"/><rect x="8" y="20" width="16" height="4" rx="2" fill="var(--accent)"/></svg><span class="wordmark">Moorline</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start backing up</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Moorline Status API</a></p><h1>Backup jobs</h1><p class="lead-dark">Backup runs per device, with their result, size and duration.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Status API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="devices.html">Devices</a><a href="jobs.html" class="active">Backup jobs</a><a href="alerts.html">Alerts</a><a href="changelog.html">Versioning and changelog</a><a href="for-partners.html">For partners</a><a class="docs-md" href="moorline-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Each backup run of a device is a job. Jobs are kept for 90 days.</p>
+<div class="table-wrap"><table><thead><tr><th><code>status</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>running</code></td><td>In progress</td></tr><tr><td><code>succeeded</code></td><td>Completed; every selected item was backed up</td></tr><tr><td><code>partial</code></td><td>Completed with skipped items (for example locked files); see <code>skipped_items</code></td></tr><tr><td><code>failed</code></td><td>Did not complete; see <code>error</code></td></tr><tr><td><code>cancelled</code></td><td>Stopped by a user or by shutdown</td></tr></tbody></table></div>
+<div class="endpoint" id="get-jobs">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/jobs</code></div>
+<h4>List jobs</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>device_id</td><td>query</td><td>string</td><td>no</td><td>Jobs of one device</td></tr><tr><td>status</td><td>query</td><td>string</td><td>no</td><td>Filter by status</td></tr><tr><td>from</td><td>query</td><td>string</td><td>no</td><td>Started on or after (ISO 8601)</td></tr><tr><td>to</td><td>query</td><td>string</td><td>no</td><td>Started before (ISO 8601)</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;job_88Q1T&quot;,
+      &quot;device_id&quot;: &quot;dev_7PL2M&quot;,
+      &quot;kind&quot;: &quot;image&quot;,
+      &quot;status&quot;: &quot;partial&quot;,
+      &quot;started_at&quot;: &quot;2026-10-21T02:00:03Z&quot;,
+      &quot;finished_at&quot;: &quot;2026-10-21T02:10:44Z&quot;,
+      &quot;uploaded_bytes&quot;: 3221225472,
+      &quot;skipped_items&quot;: 3,
+      &quot;error&quot;: null
+    }
+  ],
+  &quot;next_cursor&quot;: &quot;c_02J8&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="get-jobs-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/jobs/{id}</code></div>
+<h4>Get a job</h4>
+<p>Returns the job with the list of skipped items and, for failed jobs, the error.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;job_88Q1T&quot;,
+  &quot;device_id&quot;: &quot;dev_7PL2M&quot;,
+  &quot;kind&quot;: &quot;image&quot;,
+  &quot;status&quot;: &quot;partial&quot;,
+  &quot;skipped_items&quot;: [
+    {
+      &quot;path&quot;: &quot;D:\\PracticeData\\imaging.lock&quot;,
+      &quot;reason&quot;: &quot;file_locked&quot;
+    }
+  ],
+  &quot;error&quot;: null
+}</code></pre>
+</div>
+<div class="table-wrap"><table><thead><tr><th><code>error.code</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>no_connection</code></td><td>The device could not reach Moorline</td></tr><tr><td><code>disk_read_error</code></td><td>A source disk could not be read</td></tr><tr><td><code>vss_failed</code></td><td>The Windows snapshot could not be created</td></tr><tr><td><code>auth_revoked</code></td><td>Access to the Microsoft 365 or Google Workspace tenant was revoked</td></tr><tr><td><code>quota_exceeded</code></td><td>The device exceeded the storage of its plan</td></tr></tbody></table></div><nav class="docs-pager"><a href="devices.html">← Devices</a><a href="alerts.html">Alerts →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="14" fill="var(--primary)"/><rect x="14" y="7" width="4" height="18" rx="2" fill="var(--accent)"/><rect x="8" y="20" width="16" height="4" rx="2" fill="var(--accent)"/></svg><span class="wordmark">Moorline</span></a><p>Simple, encrypted backup for small businesses that would rather not think about backup.</p>
+<p class="small">Moorline Backup Co.<br>120 Commercial Street, Suite 300, Portland, ME 04101, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/endpoint-backup.html">Moorline Endpoint Backup</a></li><li><a href="../products/server-backup.html">Moorline Server Backup</a></li><li><a href="../products/cloud-to-cloud-backup.html">Moorline Cloud-to-Cloud Backup</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Status API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Moorline Backup Co.. All rights reserved.</span><span>moorline.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

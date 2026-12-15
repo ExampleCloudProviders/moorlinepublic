@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices | Moorline</title>
+<meta name="description" content="Protected laptops, desktops, servers and cloud accounts, with their backup status.">
+<meta property="og:title" content="Devices | Moorline">
+<meta property="og:description" content="Protected laptops, desktops, servers and cloud accounts, with their backup status.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0369a1;--primary-dark:#075985;--accent:#fb923c;--ink:#0c1a2b;--hero-from:#082f49;--hero-to:#0369a1;--font:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/cloud-to-cloud-backup.html">New: Cloud-to-Cloud Backup now protects Google Shared Drives <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Moorline home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="14" fill="var(--primary)"/><rect x="14" y="7" width="4" height="18" rx="2" fill="var(--accent)"/><rect x="8" y="20" width="16" height="4" rx="2" fill="var(--accent)"/></svg><span class="wordmark">Moorline</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start backing up</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Moorline Status API</a></p><h1>Devices</h1><p class="lead-dark">Protected laptops, desktops, servers and cloud accounts, with their backup status.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Status API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="devices.html" class="active">Devices</a><a href="jobs.html">Backup jobs</a><a href="alerts.html">Alerts</a><a href="changelog.html">Versioning and changelog</a><a href="for-partners.html">For partners</a><a class="docs-md" href="moorline-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>A device is anything Moorline backs up: a laptop or desktop with the Endpoint Backup agent, a server with the Server Backup agent, or a Microsoft 365 or Google Workspace user protected by Cloud-to-Cloud Backup.</p>
+<div class="table-wrap"><table><thead><tr><th><code>type</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>endpoint</code></td><td>Windows or macOS laptop or desktop</td></tr><tr><td><code>server</code></td><td>Windows or Linux server</td></tr><tr><td><code>cloud_user</code></td><td>Microsoft 365 or Google Workspace user</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><code>health</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>protected</code></td><td>Last backup succeeded within the expected interval</td></tr><tr><td><code>warning</code></td><td>Last backup completed with skipped files, or is overdue by less than 24 hours</td></tr><tr><td><code>at_risk</code></td><td>No successful backup for more than 24 hours</td></tr><tr><td><code>offline</code></td><td>The agent has not contacted Moorline for more than 7 days</td></tr><tr><td><code>paused</code></td><td>Backup paused by an administrator</td></tr></tbody></table></div>
+<div class="endpoint" id="get-devices">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/devices</code></div>
+<h4>List devices</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>type</td><td>query</td><td>string</td><td>no</td><td><code>endpoint</code>, <code>server</code> or <code>cloud_user</code></td></tr><tr><td>health</td><td>query</td><td>string</td><td>no</td><td>Filter by health</td></tr><tr><td>search</td><td>query</td><td>string</td><td>no</td><td>Name or owner contains</td></tr><tr><td>limit</td><td>query</td><td>integer</td><td>no</td><td>Page size, max 200</td></tr><tr><td>cursor</td><td>query</td><td>string</td><td>no</td><td>Cursor from the previous page</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;dev_3K9QX&quot;,
+      &quot;type&quot;: &quot;endpoint&quot;,
+      &quot;name&quot;: &quot;FRONTDESK-LT02&quot;,
+      &quot;owner&quot;: &quot;maria@pinecrestdental.example&quot;,
+      &quot;os&quot;: &quot;Windows 11 Pro 24H2&quot;,
+      &quot;agent_version&quot;: &quot;5.8.2&quot;,
+      &quot;health&quot;: &quot;protected&quot;,
+      &quot;last_backup_at&quot;: &quot;2026-10-21T08:45:12Z&quot;,
+      &quot;protected_bytes&quot;: 48318382080
+    },
+    {
+      &quot;id&quot;: &quot;dev_7PL2M&quot;,
+      &quot;type&quot;: &quot;server&quot;,
+      &quot;name&quot;: &quot;PCD-SRV01&quot;,
+      &quot;owner&quot;: null,
+      &quot;os&quot;: &quot;Windows Server 2022&quot;,
+      &quot;agent_version&quot;: &quot;5.8.2&quot;,
+      &quot;health&quot;: &quot;warning&quot;,
+      &quot;last_backup_at&quot;: &quot;2026-10-21T02:10:44Z&quot;,
+      &quot;protected_bytes&quot;: 612887420928
+    },
+    {
+      &quot;id&quot;: &quot;dev_1CZ8A&quot;,
+      &quot;type&quot;: &quot;cloud_user&quot;,
+      &quot;name&quot;: &quot;nora@pinecrestdental.example&quot;,
+      &quot;owner&quot;: &quot;nora@pinecrestdental.example&quot;,
+      &quot;platform&quot;: &quot;microsoft365&quot;,
+      &quot;health&quot;: &quot;protected&quot;,
+      &quot;last_backup_at&quot;: &quot;2026-10-21T06:00:31Z&quot;,
+      &quot;protected_bytes&quot;: 21474836480
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="get-devices-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/devices/{id}</code></div>
+<h4>Get a device</h4>
+<p>Returns the device with its backup selection, schedule and the last successful and last failed job.</p>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>yes</td><td>Device ID</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;dev_7PL2M&quot;,
+  &quot;type&quot;: &quot;server&quot;,
+  &quot;name&quot;: &quot;PCD-SRV01&quot;,
+  &quot;os&quot;: &quot;Windows Server 2022&quot;,
+  &quot;health&quot;: &quot;warning&quot;,
+  &quot;schedule&quot;: {
+    &quot;files&quot;: &quot;hourly&quot;,
+    &quot;image&quot;: &quot;daily 02:00 local&quot;
+  },
+  &quot;selection&quot;: [
+    &quot;C:\\&quot;,
+    &quot;D:\\PracticeData&quot;
+  ],
+  &quot;local_cache&quot;: true,
+  &quot;last_success&quot;: {
+    &quot;job_id&quot;: &quot;job_88Q1T&quot;,
+    &quot;finished_at&quot;: &quot;2026-10-21T02:10:44Z&quot;
+  },
+  &quot;last_failure&quot;: null,
+  &quot;registered_at&quot;: &quot;2025-03-02T11:12:00Z&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>404</td><td>not_found</td><td>No device with this ID in your account</td></tr></tbody></table></div>
+</div><nav class="docs-pager"><a href="authentication.html">← Authentication</a><a href="jobs.html">Backup jobs →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="14" fill="var(--primary)"/><rect x="14" y="7" width="4" height="18" rx="2" fill="var(--accent)"/><rect x="8" y="20" width="16" height="4" rx="2" fill="var(--accent)"/></svg><span class="wordmark">Moorline</span></a><p>Simple, encrypted backup for small businesses that would rather not think about backup.</p>
+<p class="small">Moorline Backup Co.<br>120 Commercial Street, Suite 300, Portland, ME 04101, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/endpoint-backup.html">Moorline Endpoint Backup</a></li><li><a href="../products/server-backup.html">Moorline Server Backup</a></li><li><a href="../products/cloud-to-cloud-backup.html">Moorline Cloud-to-Cloud Backup</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Status API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Moorline Backup Co.. All rights reserved.</span><span>moorline.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

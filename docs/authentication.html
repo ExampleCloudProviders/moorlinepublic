@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication | Moorline</title>
+<meta name="description" content="Personal access tokens created in the Moorline app.">
+<meta property="og:title" content="Authentication | Moorline">
+<meta property="og:description" content="Personal access tokens created in the Moorline app.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0369a1;--primary-dark:#075985;--accent:#fb923c;--ink:#0c1a2b;--hero-from:#082f49;--hero-to:#0369a1;--font:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/cloud-to-cloud-backup.html">New: Cloud-to-Cloud Backup now protects Google Shared Drives <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Moorline home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="14" fill="var(--primary)"/><rect x="14" y="7" width="4" height="18" rx="2" fill="var(--accent)"/><rect x="8" y="20" width="16" height="4" rx="2" fill="var(--accent)"/></svg><span class="wordmark">Moorline</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Start backing up</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Moorline Status API</a></p><h1>Authentication</h1><p class="lead-dark">Personal access tokens created in the Moorline app.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Status API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html" class="active">Authentication</a><a href="devices.html">Devices</a><a href="jobs.html">Backup jobs</a><a href="alerts.html">Alerts</a><a href="changelog.html">Versioning and changelog</a><a href="for-partners.html">For partners</a><a class="docs-md" href="moorline-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The Status API uses personal access tokens. An account owner or administrator creates a token in the Moorline app under Settings → Access tokens, gives it a name and an expiry (30, 90 or 365 days, or no expiry) and copies it once. A token reads the whole account it was created in and nothing else. Every token is read-only.</p>
+<p>Send the token in the <code>Authorization</code> header of every request:</p>
+<pre class="code" data-lang="text"><code>GET https://api.moorline.example/status/v1/devices
+Authorization: Bearer YOUR_ACCESS_TOKEN</code></pre>
+<p>Revoke a token at any time from the same page. Tokens of a user who is removed from the account are revoked automatically.</p>
+<div class="endpoint" id="get-me">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/me</code></div>
+<h4>Check a token</h4>
+<p>Returns the account and the token&#x27;s details. Use it to check a token when you configure a tool.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;account&quot;: {
+    &quot;id&quot;: &quot;acc_6TQ1R&quot;,
+    &quot;name&quot;: &quot;Pinecrest Dental&quot;,
+    &quot;region&quot;: &quot;us&quot;
+  },
+  &quot;token&quot;: {
+    &quot;name&quot;: &quot;Monitoring dashboard&quot;,
+    &quot;created_by&quot;: &quot;nora@pinecrestdental.example&quot;,
+    &quot;created_at&quot;: &quot;2026-09-14T15:20:00Z&quot;,
+    &quot;expires_at&quot;: &quot;2027-09-14T15:20:00Z&quot;,
+    &quot;access&quot;: &quot;read_only&quot;
+  }
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>401</td><td>token_invalid</td><td>The token is unknown or malformed</td></tr><tr><td>401</td><td>token_expired</td><td>The token passed its expiry date</td></tr></tbody></table></div>
+</div><nav class="docs-pager"><a href="getting-started.html">← Getting started</a><a href="devices.html">Devices →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="14" fill="var(--primary)"/><rect x="14" y="7" width="4" height="18" rx="2" fill="var(--accent)"/><rect x="8" y="20" width="16" height="4" rx="2" fill="var(--accent)"/></svg><span class="wordmark">Moorline</span></a><p>Simple, encrypted backup for small businesses that would rather not think about backup.</p>
+<p class="small">Moorline Backup Co.<br>120 Commercial Street, Suite 300, Portland, ME 04101, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/endpoint-backup.html">Moorline Endpoint Backup</a></li><li><a href="../products/server-backup.html">Moorline Server Backup</a></li><li><a href="../products/cloud-to-cloud-backup.html">Moorline Cloud-to-Cloud Backup</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Status API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Moorline Backup Co.. All rights reserved.</span><span>moorline.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
